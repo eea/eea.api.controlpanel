@@ -1,7 +1,7 @@
 Changelog
 =========
 
-1.5-dev0 - (unreleased)
+1.5 - (2026-12-23)
 ---------------------------
 * Fix: Replace ``pkg_resources`` with ``importlib.metadata`` in ``@system``
   endpoint for Python 3.13 / setuptools compatibility.
