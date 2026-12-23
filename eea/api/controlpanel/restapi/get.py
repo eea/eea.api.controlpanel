@@ -1,11 +1,15 @@
 """Get @system info"""
 
-import pkg_resources
+from importlib.metadata import distributions
+
 from plone.api.portal import get_registry_record
 from plone.restapi.serializer.converters import json_compatible
 from plone.restapi.services.system.get import SystemGet as PloneSystemGet
-from eea.api.controlpanel.interfaces import IEEAVersionsBackend
-from eea.api.controlpanel.interfaces import IEEAVersionsFrontend
+
+from eea.api.controlpanel.interfaces import (
+    IEEAVersionsBackend,
+    IEEAVersionsFrontend,
+)
 
 
 class SystemGet(PloneSystemGet):
@@ -13,8 +17,10 @@ class SystemGet(PloneSystemGet):
 
     def eggs(self):
         """Eggs"""
-        for pkg in pkg_resources.working_set:
-            yield (pkg.key, pkg.version)
+        for dist in distributions():
+            name = dist.metadata.get("Name")
+            if name:
+                yield (name.lower(), dist.version)
 
     def frontend(self):
         """Frontend info"""

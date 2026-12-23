@@ -3,6 +3,11 @@ Changelog
 
 1.5-dev0 - (unreleased)
 ---------------------------
+* Fix: Replace ``pkg_resources`` with ``importlib.metadata`` in ``@system``
+  endpoint for Python 3.13 / setuptools compatibility.
+  [avoinea]
+* Change: Bump ``betterleaks-action`` to ``v0.3.0``.
+  [avoinea]
 
 1.4 - (2026-07-13)
 ---------------------------
